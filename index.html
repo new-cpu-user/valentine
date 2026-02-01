@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>A Question for You</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(160deg, #fce4ec 0%, #f8bbd0 50%, #f48fb1 100%);
+            font-family: 'Georgia', serif;
+            padding: 48px 24px 64px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .image-container img {
+            width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 8px 30px rgba(180, 30, 80, 0.22);
+        }
+
+        #question {
+            font-size: 26px;
+            color: #ad1457;
+            text-align: center;
+            font-style: italic;
+            line-height: 1.4;
+            transition: transform 0.4s ease, color 0.4s ease;
+        }
+
+        #question.accepted {
+            font-size: 28px;
+            color: #c2185b;
+            animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes pop {
+            0%   { transform: scale(1); }
+            50%  { transform: scale(1.12); }
+            100% { transform: scale(1); }
+        }
+
+        .buttons {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 50px;
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+            color: #fff;
+            cursor: pointer;
+            white-space: nowrap;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            transition: font-size 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        padding 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.3s ease,
+                        transform 0.1s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.9);
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #ec407a, #e91e63);
+            font-size: 20px;
+            padding: 14px 32px;
+            box-shadow: 0 4px 18px rgba(233, 30, 99, 0.45);
+        }
+
+        #noBtn {
+            background: linear-gradient(135deg, #78909c, #607d8b);
+            font-size: 16px;
+            padding: 10px 24px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="image-container">
+            <img src="Image/Image.jpg" alt="">
+        </div>
+
+        <div id="question">will you be my valentine?</div>
+
+        <div class="buttons" id="buttons">
+            <button class="btn" id="yesBtn" onclick="handleYes()">yes</button>
+            <button class="btn" id="noBtn" onclick="handleNo()">no</button>
+        </div>
+    </div>
+
+    <script>
+        let noClicks = 0;
+
+        let yesFontSize = 20;
+        let yesPadV = 14;
+        let yesPadH = 32;
+
+        let noFontSize = 16;
+        let noPadV = 10;
+        let noPadH = 24;
+
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn  = document.getElementById('noBtn');
+        const question = document.getElementById('question');
+        const buttons  = document.getElementById('buttons');
+
+        function handleNo() {
+            noClicks++;
+
+            // Update no button text
+            if (noClicks === 1) {
+                noBtn.textContent = 'are you sure?';
+            } else {
+                noBtn.textContent = 'are you ' + 'really '.repeat(noClicks - 1) + 'sure?';
+            }
+
+            // Grow yes button
+            yesFontSize += 4;
+            yesPadV     += 5;
+            yesPadH     += 10;
+            yesBtn.style.fontSize = yesFontSize + 'px';
+            yesBtn.style.padding  = yesPadV + 'px ' + yesPadH + 'px';
+
+            // Shrink no button
+            noFontSize = Math.max(9, noFontSize - 2);
+            noPadV     = Math.max(3, noPadV  - 2);
+            noPadH     = Math.max(6, noPadH  - 3);
+            noBtn.style.fontSize = noFontSize + 'px';
+            noBtn.style.padding  = noPadV + 'px ' + noPadH + 'px';
+        }
+
+        function handleYes() {
+            question.textContent = 'i knew you would say yes!!!!';
+            question.classList.add('accepted');
+            buttons.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
